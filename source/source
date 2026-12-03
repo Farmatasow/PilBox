@@ -1,0 +1,4 @@
+https://ressources.univ-lemans.fr/AccesLibre/UM/Pedago/physique/02b/java/java16.html
+javac -cp ".:lib/json-20260814.jar" src/PilulierMain.java
+javac -sourcepath src -cp ".:lib/json-20260814.jar" src/PilulierMain.java -d classes
+java -classpath classes:lib/json-20260814.jar PilulierMain
