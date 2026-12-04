@@ -12,8 +12,8 @@ import automates.pililuerDeterministe.PilulierD;
 public class PilulierMain {
 
   public static void main(String[] args) throws InterruptedException, FileNotFoundException {
+    utils.Interface  inter=new utils.Interface();
 
-//
 
     LocalDateTime maintenant = LocalDateTime.now();
     maintenant.getHour();
@@ -28,6 +28,7 @@ public class PilulierMain {
     PillBoxConfiguration configure = new PillBoxConfiguration();
     dosingTimeMap = configure.getDayMap();
     dosingdayMap=configure.getdosMap();
+    inter.createLabels(dosingdayMap);
     System.out.println("Jours et horaire de prises:");
     // Affichage des horraires de prises
     for (DayOfWeek elt : dosingTimeMap.keySet()) {
@@ -133,10 +134,9 @@ public class PilulierMain {
       
     }
 
-    // verifier si la sequence est accepte ou pas sinnon le presicer et faire le
-    // bilan de la se
-    // verifer la ou lexecutin c arreter
-    // envoyer un mail au medcin chaque jours et pour le bilan de la semain
+  
+      
+
 
   }
 
