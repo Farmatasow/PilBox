@@ -144,36 +144,5 @@ System.out.println("Contient s0 ? " + dictObject.has("s0"));
     }
     return false;
   }
-
-  /**
-   * 
-   * @param h1
-   * @param h2
-   * @return
-   */
-
-  public boolean equalsTime(LocalTime h1, LocalTime h2) {
-    return h1.getHour() == h2.getHour() & h1.getMinute() == h2.getMinute() & h1.getSecond() == h2.getSecond();
-  }
-
-  /**
-   * 
-   * @param h1
-   * @param h2
-   * @return
-   */
-  public boolean superiorTime(LocalTime h1, LocalTime h2) {
-    return (h1.getHour() > h2.getHour()) || (h1.getMinute() > h2.getMinute()) || (h1.getSecond() > h2.getSecond());
-  }
-
-  /**
-   * 
-   * @param h1
-   * @param h2
-   * @return
-   */
-  public boolean inferiorTime(LocalTime h1, LocalTime h2) {
-    return (h1.getHour() < h2.getHour()) || (h1.getMinute() < h2.getMinute()) || (h1.getSecond() < h2.getSecond());
-
-  }
+  
 }

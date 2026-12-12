@@ -9,8 +9,14 @@ import java.io.FileWriter;
 import java.io.InputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.time.DayOfWeek;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
+
+import javax.swing.Box;
+import utils.Medication;
+import utils.* ;
 
 public abstract class Pillulier {
     public Map<String, Object> dicTransitions;
@@ -21,6 +27,7 @@ public abstract class Pillulier {
     protected JSONArray finalStates;
     protected JSONArray initialStates;
     private JSONObject P ;
+    private Box[] pillBoxs ;
 
     /*
      * dans cette classe on chargevl'automate avec le fichier json ,afficher un
@@ -33,6 +40,7 @@ public abstract class Pillulier {
         this.alphabet = alphabet;
         this.fileName = fileName;
         this.initialStates = initialStates;
+        this.pillBoxs =new Box[7] ;
          FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src/PillBoxDeterministe.json");
         this. P = new JSONObject(new JSONTokener(reader));
 
@@ -82,15 +90,6 @@ Iterator<String> keys = dictObject.keys();
             //contenue de chaque cles
             JSONObject transitions = P.getJSONObject("transitions");
 
-            
-
-
-
-
-
-
-
-            //
             while (entries.hasNext()) {
                 String entryKey = entries.next();
                 System.out.println(entryKey);
@@ -171,6 +170,15 @@ Iterator<String> keys = dictObject.keys();
 
         return str;
 
+    }
+    public void  addMedications(DayOfWeek day ,Medication m,LocalDateTime tDateTime){
+
+       for (int i=0;i<6;i++){
+        if(pillBoxs[i].getDayOfWeeks().equals(day)){
+            pillBoxs[i].addMedication(m);
+        
+        }
+       }
     }
 
 }
