@@ -13,7 +13,7 @@ import automates.pililuerDeterministe.PilulierD;
 public class PilulierMain {
 
   public static void main(String[] args) throws InterruptedException, FileNotFoundException {
-    utils.Interface  inter=new utils.Interface();
+    
 
 
     LocalDateTime maintenant = LocalDateTime.now();
@@ -29,7 +29,7 @@ public class PilulierMain {
     PillBoxConfiguration configure = new PillBoxConfiguration();
     dosingTimeMap = configure.getDayMap();
     dosingdayMap=configure.getdosMap();
-    inter.createLabels(dosingdayMap);
+ 
     System.out.println("Jours et horaire de prises:");
     // Affichage des horraires de prises
     for (DayOfWeek elt : dosingTimeMap.keySet()) {
