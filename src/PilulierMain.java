@@ -5,6 +5,7 @@ import java.io.*;
 import java.text.Format;
 import java.time.*;
 import java.util.*;
+import utils.PillBoxConfiguration;
 
 import utils.*;
 import automates.pililuerDeterministe.PilulierD;
@@ -52,7 +53,7 @@ public class PilulierMain {
       
 
       if (dosingTimeMap.get(day).getDayOfMonth() == maintenant.getDayOfMonth()) {
-
+       
         LocalDateTime dosTime = dosingTimeMap.get(day);
         System.out.println(day);
         
@@ -65,8 +66,9 @@ public class PilulierMain {
         System.out.println(maintenant);
 
         if ((maintenant.getHour() >= dosTime.getHour())) {
-
+             PillBox.OpenBox(day);
           if (maintenant.getHour() == dosTime.getHour()) {
+            
             System.out.println("Avez vous pris votre traitement ?rpeondez par p/N:");
 
             str = PillBox.ScannValue();

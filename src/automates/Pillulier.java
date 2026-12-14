@@ -14,7 +14,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
-import javax.swing.Box;
 import utils.Medication;
 import utils.* ;
 
@@ -28,6 +27,7 @@ public abstract class Pillulier {
     protected JSONArray initialStates;
     private JSONObject P ;
     private Box[] pillBoxs ;
+    private Boolean OPEN=false ;
 
     /*
      * dans cette classe on chargevl'automate avec le fichier json ,afficher un
@@ -180,5 +180,18 @@ Iterator<String> keys = dictObject.keys();
         }
        }
     }
-
+ public void OpenBox(DayOfWeek day){
+    for (int i=0;i<6;i++){
+        if(pillBoxs[i].getDayOfWeeks().equals(day)){
+    OPEN =true ;
+        }
+ }
+ }
+ public void CloseBox(DayOfWeek day){
+    for (int i=0;i<6;i++){
+        if(pillBoxs[i].getDayOfWeeks().equals(day)&& OPEN==true){
+    OPEN =false ;
+        }
+ }
+ }
 }
