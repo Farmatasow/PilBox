@@ -5,8 +5,8 @@ import java.time.DayOfWeek;
 public class Box {
    private Medication medication=null  ;
    private DayOfWeek day;
-   public Box(DayOfWeek day){
-    this.medication=medication ;
+   public Box(){
+    this.medication=null ;
     this.day=day ;
    }
    public void addMedication (Medication m){

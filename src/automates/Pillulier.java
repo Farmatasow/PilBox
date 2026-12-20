@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
+
+
 import utils.Medication;
 import utils.* ;
 
@@ -41,6 +43,20 @@ public abstract class Pillulier {
         this.fileName = fileName;
         this.initialStates = initialStates;
         this.pillBoxs =new Box[7] ;
+        //initialisations du  pilulier
+        for (int i=0;i<=6;i++){
+            pillBoxs[i]=new Box();
+        }
+
+        //ajout des jours de la semaine
+        pillBoxs[0].addDay(DayOfWeek.MONDAY);
+        pillBoxs[1].addDay(DayOfWeek.TUESDAY);
+        pillBoxs[2].addDay(DayOfWeek.WEDNESDAY);
+        pillBoxs[3].addDay(DayOfWeek.THURSDAY);
+        pillBoxs[4].addDay(DayOfWeek.SATURDAY);
+        pillBoxs[6].addDay(DayOfWeek.SUNDAY);
+
+
          FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src/PillBoxDeterministe.json");
         this. P = new JSONObject(new JSONTokener(reader));
 
@@ -173,7 +189,7 @@ Iterator<String> keys = dictObject.keys();
     }
     public void  addMedications(DayOfWeek day ,Medication m,LocalDateTime tDateTime){
 
-       for (int i=0;i<6;i++){
+       for (int i=0;i<=6;i++){
         if(pillBoxs[i].getDayOfWeeks().equals(day)){
             pillBoxs[i].addMedication(m);
         
@@ -181,14 +197,14 @@ Iterator<String> keys = dictObject.keys();
        }
     }
  public void OpenBox(DayOfWeek day){
-    for (int i=0;i<6;i++){
+    for (int i=0;i<=6;i++){
         if(pillBoxs[i].getDayOfWeeks().equals(day)){
     OPEN =true ;
         }
  }
  }
  public void CloseBox(DayOfWeek day){
-    for (int i=0;i<6;i++){
+    for (int i=0;i<=6;i++){
         if(pillBoxs[i].getDayOfWeeks().equals(day)&& OPEN==true){
     OPEN =false ;
         }

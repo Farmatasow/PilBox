@@ -27,17 +27,20 @@ public class PilulierMain {
     
     PillBox = new PilulierD("/home/farmata-sall/ProjetPerso/Perso/src/PillBoxDeterministe.json");
     PillBoxConfiguration configure = new PillBoxConfiguration();
+    // remplire  le pulluier
+    
     dosingTimeMap = configure.getDayMap();
     dosingdayMap=configure.getdosMap();
  
     System.out.println("Jours et horaire de prises:");
-    // Affichage des horraires de prises
+    // Affichage des horraires de prises et ajout de mediament au pilulier
     for (DayOfWeek elt : dosingTimeMap.keySet()) {
       System.out.println(elt + " : " + dosingTimeMap.get(elt));
     }
     System.out.println("medicament et date de prise");
    for (String elt : dosingdayMap.keySet()) {
       System.out.println(elt + " : " + dosingdayMap.get(elt));
+       PillBox.addMedications(dosingdayMap.get(elt).getDayOfWeek(), new Medication(elt), maintenant);
     }
     // mis a jour de pillBohistory
 
