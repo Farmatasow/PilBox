@@ -50,7 +50,7 @@ public class PilulierMain {
     DayOfWeek day = DayOfWeek.MONDAY;
     Iterator<DayOfWeek> it = dosingTimeMap.keySet().iterator();
     while (it.hasNext()) {
-
+//supprimer le medicament du pillulier si il est deja pris
       System.out.println(day);
 
       
