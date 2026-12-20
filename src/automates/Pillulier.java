@@ -53,7 +53,9 @@ public abstract class Pillulier {
         pillBoxs[1].addDay(DayOfWeek.TUESDAY);
         pillBoxs[2].addDay(DayOfWeek.WEDNESDAY);
         pillBoxs[3].addDay(DayOfWeek.THURSDAY);
-        pillBoxs[4].addDay(DayOfWeek.SATURDAY);
+        pillBoxs[5].addDay(DayOfWeek.SATURDAY);
+        pillBoxs[4].addDay(DayOfWeek.FRIDAY);
+
         pillBoxs[6].addDay(DayOfWeek.SUNDAY);
 
 
@@ -190,6 +192,7 @@ Iterator<String> keys = dictObject.keys();
     public void  addMedications(DayOfWeek day ,Medication m,LocalDateTime tDateTime){
 
        for (int i=0;i<=6;i++){
+        System.out.println(pillBoxs[i].getDayOfWeeks());
         if(pillBoxs[i].getDayOfWeeks().equals(day)){
             pillBoxs[i].addMedication(m);
         
@@ -198,6 +201,7 @@ Iterator<String> keys = dictObject.keys();
     }
  public void OpenBox(DayOfWeek day){
     for (int i=0;i<=6;i++){
+      //  System.out.println(pillBoxs[i].getDayOfWeeks());
         if(pillBoxs[i].getDayOfWeeks().equals(day)){
     OPEN =true ;
         }

@@ -19,4 +19,5 @@ public class Box {
    public DayOfWeek getDayOfWeeks(){
       return this.day ;
    }
+   //chaque box est carecterise par trois etat (matin midi et soir)
 }
