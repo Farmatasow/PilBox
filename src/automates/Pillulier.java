@@ -192,7 +192,7 @@ Iterator<String> keys = dictObject.keys();
     public void  addMedications(DayOfWeek day ,Medication m,LocalDateTime tDateTime){
 
        for (int i=0;i<=6;i++){
-        System.out.println(pillBoxs[i].getDayOfWeeks());
+        
         if(pillBoxs[i].getDayOfWeeks().equals(day)){
             pillBoxs[i].addMedication(m);
         

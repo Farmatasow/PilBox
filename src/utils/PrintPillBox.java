@@ -1,0 +1,76 @@
+package utils;
+
+import javax.swing.*;
+import javax.swing.table.*;
+import java.awt.*;
+import java.time.DayOfWeek;
+
+public class PrintPillBox {
+public PrintPillBox() {
+    }
+    public  void afficher(String[] jours, String[] medicaments) {
+
+        JFrame fenetre = new JFrame("Mon Pilulier");
+        fenetre.setSize(1000, 350);
+        fenetre.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        fenetre.setLocationRelativeTo(null);
+
+        JPanel principal = new JPanel(new BorderLayout(15, 20));
+        principal.setBackground(new Color(240, 245, 255));
+        principal.setBorder(
+            BorderFactory.createEmptyBorder(25, 25, 25, 25)
+        );
+
+        // Titre
+        JLabel titre = new JLabel(
+            "MON PILULIER HEBDOMADAIRE",
+            SwingConstants.CENTER
+        );
+
+        titre.setFont(new Font("Arial", Font.BOLD, 25));
+        titre.setForeground(new Color(30, 70, 150));
+
+        // Données du tableau
+        String[][] donnees = new String[1][jours.length];
+
+        for (int i = 0; i < jours.length; i++) {
+            donnees[0][i] = medicaments[i];
+        }
+
+        // Création du tableau
+        JTable tableau = new JTable(donnees, jours);
+
+        tableau.setRowHeight(100);
+        tableau.setFont(new Font("Arial", Font.BOLD, 15));
+        tableau.setEnabled(false);
+
+        // Style des en-têtes
+        JTableHeader entete = tableau.getTableHeader();
+
+        entete.setFont(new Font("Arial", Font.BOLD, 15));
+        entete.setBackground(new Color(35, 90, 170));
+        entete.setForeground(Color.WHITE);
+        entete.setPreferredSize(new Dimension(100, 50));
+
+        // Centrage des médicaments
+        DefaultTableCellRenderer centre =
+            new DefaultTableCellRenderer();
+
+        centre.setHorizontalAlignment(JLabel.CENTER);
+
+        for (int i = 0; i < tableau.getColumnCount(); i++) {
+            tableau.getColumnModel()
+                   .getColumn(i)
+                   .setCellRenderer(centre);
+        }
+
+        JScrollPane scroll = new JScrollPane(tableau);
+
+        principal.add(titre, BorderLayout.NORTH);
+        principal.add(scroll, BorderLayout.CENTER);
+
+        fenetre.add(principal);
+
+        fenetre.setVisible(true);
+    }
+}

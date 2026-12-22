@@ -1,6 +1,4 @@
 
-import java.io.File;
-import java.io.IOException;
 import java.io.*;
 import java.text.Format;
 import java.time.*;
@@ -38,17 +36,18 @@ public class PilulierMain {
       System.out.println(elt + " : " + dosingTimeMap.get(elt));
     }
     System.out.println("medicament et date de prise");
-   for (String elt : dosingdayMap.keySet()) {
-      System.out.println(elt + " : " + dosingdayMap.get(elt));
-       PillBox.addMedications(dosingdayMap.get(elt).getDayOfWeek(), new Medication(elt), maintenant);
-    }
+   //for (String elt : dosingdayMap.keySet()) {
+    //  System.out.println(elt + " : " + dosingdayMap.get(elt));
+      // PillBox.addMedications(dosingdayMap.get(elt).getDayOfWeek(), new Medication(elt), maintenant);
+    //}
     // mis a jour de pillBohistory
 
     PillBoxHistory = new HashMap<>();
     String ansewer = "";
     String str = "";
-    DayOfWeek day = DayOfWeek.MONDAY;
+    
     Iterator<DayOfWeek> it = dosingTimeMap.keySet().iterator();
+    DayOfWeek day = it.next();
     while (it.hasNext()) {
 //supprimer le medicament du pillulier si il est deja pris
       System.out.println(day);
@@ -58,21 +57,22 @@ public class PilulierMain {
       if (dosingTimeMap.get(day).getDayOfMonth() == maintenant.getDayOfMonth()) {
        
         LocalDateTime dosTime = dosingTimeMap.get(day);
-        System.out.println(day);
+       
         
         // recuperer le champs heures
-        System.out.println(dosTime);
+        System.out.println("heure de prise :"+dosTime);
+       
 
         maintenant = LocalDateTime.now();
-        System.out.println("heure actuelle :");
+        System.out.println("heure actuelle :"+maintenant);
 
-        System.out.println(maintenant);
+       
 
         if ((maintenant.getHour() >= dosTime.getHour())) {
              PillBox.OpenBox(day);
           if (maintenant.getHour() == dosTime.getHour()) {
             
-            System.out.println("Avez vous pris votre traitement ?rpeondez par p/N:");
+            System.out.println("Avez vous pris votre traitement ?repondez par p(pris)/N:");
 
             str = PillBox.ScannValue();
             // verfier la valeur saisie
@@ -85,12 +85,12 @@ public class PilulierMain {
             System.out.println("Avez vous pris votre traitement ?rpeondez par o/N:");
 
             str = PillBox.ScannValue();
-            if (str.equals("O")) {
-              ansewer =  "h" + "OR";
+            if (str.equals("o")) {
+              ansewer =  "h" + "or";
               PillBoxHistory.put(day, ansewer);
 
             } else {
-              // petit timer
+              // petit timer et rappel pour la prise du traitement
               int i = 0;
               while (i < 3 && str.equals("N")) {
                 str = PillBox.ScannValue();
@@ -101,10 +101,10 @@ public class PilulierMain {
               // fin des rappels
               if (i == 3 && str.equals("N")) {
 
-                ansewer =  "h" + "O";
+                ansewer =  "h" + "o";
                 PillBoxHistory.put(day, ansewer);
               } else {
-                ansewer =   "h" + "OR";
+                ansewer =   "h" + "or";
                 PillBoxHistory.put(day, ansewer);
 
               }
@@ -114,23 +114,23 @@ public class PilulierMain {
 
           }
         }
-
+        else {
+          System.out.println("il est trop tot pour prendre le traitement !!Reessayer plus tard");
+          System.out.println("heure de prise :"+dosTime);
+          System.out.println("heure actuelle :"+maintenant);
+          System.exit(0);
+        }
          if (PillBox.isAccepted(ansewer) ){
-
+         
       System.out.println("sequence enregistrée avec succes!!");
+      System.out.println(ansewer);
       day = it.next();
 
     } else {
-      System.out.println(ansewer);
-
-    
-    
+       System.out.println(ansewer);
+       System.out.println("sequence de reponses non acceptée !!");
+     
     }
-   
-
-        System.out.println("historysequence  :");
-
-        System.out.println(ansewer);
 
       }
       else{
@@ -139,10 +139,9 @@ public class PilulierMain {
       
     }
 
-  
-      
-
-
   }
+  String[] jours = new String[7];
+String[] medicaments = new String[7];
+utils.PrintPillBox printPillBox=new utils.PrintPillBox();
 
 }

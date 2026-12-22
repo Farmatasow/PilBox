@@ -104,8 +104,8 @@ public boolean isAccepted(String word) {
     int i = 0;
 
     while (i < word.length()) {
-        System.out.println("dictObject = " + dictObject);
-System.out.println("Contient s0 ? " + dictObject.has("s0"));
+        
+
         JSONObject contenu = this.getATransition(state);
 
         String symbol = word.substring(i, i + 1);
