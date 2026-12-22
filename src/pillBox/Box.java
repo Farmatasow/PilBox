@@ -1,4 +1,4 @@
-package utils;
+package pillBox;
 
 import java.time.DayOfWeek;
 

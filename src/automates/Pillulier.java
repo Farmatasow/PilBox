@@ -4,6 +4,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
+import pillBox.Box;
+import pillBox.Medication;
+
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.InputStream;
@@ -14,9 +17,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 
-
-
-import utils.Medication;
 import utils.* ;
 
 public abstract class Pillulier {
@@ -59,7 +59,7 @@ public abstract class Pillulier {
         pillBoxs[6].addDay(DayOfWeek.SUNDAY);
 
 
-         FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src/PillBoxDeterministe.json");
+         FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src//utils/PillBoxDeterministe.json");
         this. P = new JSONObject(new JSONTokener(reader));
 
     this.dictObject = P.getJSONObject("transitions");

@@ -1,4 +1,4 @@
-package utils;
+package pillBox;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -21,7 +21,7 @@ public class PillBoxConfiguration {
 
     // permet dentrer les horaire de prises et le traitement a prendre les donnes
     // son stockes dans un fichier
-    private Map<String, LocalDateTime> dosTimeMap = new LinkedHashMap<>();
+    private Map<LocalDateTime,String> dosTimeMap = new LinkedHashMap<>();
     private Map<DayOfWeek, LocalDateTime> dosdayMap = new LinkedHashMap<>();
     private List<String> medoc = new ArrayList<>();
 
@@ -54,7 +54,7 @@ public class PillBoxConfiguration {
                 System.out.println("veuillez entrer le nom du medicament du jour 1");
                 String str = ScannValue();
                 medoc.add(str);
-                dosTimeMap.put(str, dateHeure);
+                dosTimeMap.put(dateHeure, str);
                 System.out.println(dateHeure.getDayOfWeek());
 
                 for (int i = 2; i < 8; i++) {
@@ -63,7 +63,7 @@ public class PillBoxConfiguration {
                     str = ScannValue();
                     dateHeure = dateHeure.plusDays(1);
 
-                    dosTimeMap.put(str, dateHeure);
+                    dosTimeMap.put(dateHeure, str);
                     System.out.println(dateHeure.getDayOfWeek());
                     dosdayMap.put(dateHeure.getDayOfWeek(), dateHeure);
 
@@ -71,7 +71,7 @@ public class PillBoxConfiguration {
                 F.createNewFile();
                 FileWriter writer = new FileWriter(F);
                 BufferedWriter bufWriter = new BufferedWriter(writer);
-                for (Map.Entry<String, LocalDateTime> entry : dosTimeMap.entrySet()) {
+                for (Map.Entry<LocalDateTime, String> entry : dosTimeMap.entrySet()) {
                     bufWriter.write(entry.getKey() + ";" + entry.getValue());
                     bufWriter.newLine();
                 }
@@ -96,7 +96,7 @@ public class PillBoxConfiguration {
                     String medicament = tab[0];
                     LocalDateTime date = LocalDateTime.parse(tab[1]);
 
-                    dosTimeMap.put(medicament, date);
+                    dosTimeMap.put(date, medicament);
                     dosdayMap.put(date.getDayOfWeek(), date);
                 }
             }
@@ -136,7 +136,7 @@ public class PillBoxConfiguration {
      * 
      * @return
      */
-    public Map<String, LocalDateTime> getdosMap() {
+    public Map<LocalDateTime, String> getdosMap() {
 
         return dosTimeMap
 
@@ -144,7 +144,7 @@ public class PillBoxConfiguration {
     }
 
     public void replaceValue(String value) {
-        dosTimeMap.replace(value, dosTimeMap.get(value));
+        
     }
     // compare rdeux date revient pour chaque joures recuperer la l'heure faire les
     // comparaisons avec lh actuelle
