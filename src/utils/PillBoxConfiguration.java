@@ -75,7 +75,7 @@ public class PillBoxConfiguration {
                     bufWriter.write(entry.getKey() + ";" + entry.getValue());
                     bufWriter.newLine();
                 }
-                writer.close();
+                bufWriter.close();
 
             } catch (IOException e) {
 
@@ -141,6 +141,10 @@ public class PillBoxConfiguration {
         return dosTimeMap
 
         ;
+    }
+
+    public void replaceValue(String value) {
+        dosTimeMap.replace(value, dosTimeMap.get(value));
     }
     // compare rdeux date revient pour chaque joures recuperer la l'heure faire les
     // comparaisons avec lh actuelle

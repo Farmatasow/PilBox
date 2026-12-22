@@ -3,7 +3,6 @@ import java.io.*;
 import java.text.Format;
 import java.time.*;
 import java.util.*;
-import utils.PillBoxConfiguration;
 
 import utils.*;
 import automates.pililuerDeterministe.PilulierD;
@@ -11,8 +10,6 @@ import automates.pililuerDeterministe.PilulierD;
 public class PilulierMain {
 
   public static void main(String[] args) throws InterruptedException, FileNotFoundException {
-    
-
 
     LocalDateTime maintenant = LocalDateTime.now();
     maintenant.getHour();
@@ -22,58 +19,56 @@ public class PilulierMain {
 
     Map<DayOfWeek, LocalDateTime> dosingTimeMap = new LinkedHashMap<>();
     Map<String, LocalDateTime> dosingdayMap = new LinkedHashMap<>();
-    
+
     PillBox = new PilulierD("/home/farmata-sall/ProjetPerso/Perso/src/PillBoxDeterministe.json");
     PillBoxConfiguration configure = new PillBoxConfiguration();
-    // remplire  le pulluier
-    
+    // remplire le pulluier
+
     dosingTimeMap = configure.getDayMap();
-    dosingdayMap=configure.getdosMap();
- 
+    dosingdayMap = configure.getdosMap();
+
     System.out.println("Jours et horaire de prises:");
     // Affichage des horraires de prises et ajout de mediament au pilulier
     for (DayOfWeek elt : dosingTimeMap.keySet()) {
       System.out.println(elt + " : " + dosingTimeMap.get(elt));
     }
     System.out.println("medicament et date de prise");
-   //for (String elt : dosingdayMap.keySet()) {
-    //  System.out.println(elt + " : " + dosingdayMap.get(elt));
-      // PillBox.addMedications(dosingdayMap.get(elt).getDayOfWeek(), new Medication(elt), maintenant);
-    //}
+    for (String elt : dosingdayMap.keySet()) {
+      System.out.println(elt + " : " + dosingdayMap.get(elt));
+      PillBox.addMedications(dosingdayMap.get(elt).getDayOfWeek(), new Medication(elt), maintenant);
+    }
     // mis a jour de pillBohistory
 
     PillBoxHistory = new HashMap<>();
     String ansewer = "";
     String str = "";
-    
+    boolean hasNext = true;
     Iterator<DayOfWeek> it = dosingTimeMap.keySet().iterator();
     DayOfWeek day = it.next();
-    while (it.hasNext()) {
-//supprimer le medicament du pillulier si il est deja pris
+    while (hasNext) {
+      // supprimer le medicament du pillulier si il est deja pris
       System.out.println(day);
 
-      
-
       if (dosingTimeMap.get(day).getDayOfMonth() == maintenant.getDayOfMonth()) {
-       
+
         LocalDateTime dosTime = dosingTimeMap.get(day);
-       
-        
+
         // recuperer le champs heures
-        System.out.println("heure de prise :"+dosTime);
-       
+        System.out.println("heure de prise :" + dosTime);
 
         maintenant = LocalDateTime.now();
-        System.out.println("heure actuelle :"+maintenant);
-
-       
+        System.out.println("heure actuelle :" + maintenant);
 
         if ((maintenant.getHour() >= dosTime.getHour())) {
-             PillBox.OpenBox(day);
+          PillBox.OpenBox(day);
           if (maintenant.getHour() == dosTime.getHour()) {
-            
-            System.out.println("Avez vous pris votre traitement ?repondez par p(pris)/N:");
 
+            System.out.println("Avez vous pris votre traitement ?repondez par p(pris)/N:");
+            if (str.equals("p")) {
+
+              ansewer = "h" + "or";
+              PillBoxHistory.put(day, ansewer);
+            }
             str = PillBox.ScannValue();
             // verfier la valeur saisie
             ansewer = "h" + str;
@@ -86,7 +81,26 @@ public class PilulierMain {
 
             str = PillBox.ScannValue();
             if (str.equals("o")) {
-              ansewer =  "h" + "or";
+              String value = "";
+              String valString = "";
+
+              LocalDateTime date = null;
+              for (String elt : dosingdayMap.keySet()) {
+                if (dosingdayMap.get(elt).getDayOfWeek() == day) {
+                  value = "x";
+                  date = dosingdayMap.get(elt);
+                  valString = elt;
+                  System.out.println("x :" + dosingdayMap.get("x"));
+
+                }
+
+              }
+              dosingdayMap.put(value, date);
+              // ne jamais modifier quant on est entraint de parcourir une maps sinon risque
+              // de ConcurrentModificationException
+              dosingdayMap.remove(valString);
+
+              ansewer = "h" + "or";
               PillBoxHistory.put(day, ansewer);
 
             } else {
@@ -101,47 +115,51 @@ public class PilulierMain {
               // fin des rappels
               if (i == 3 && str.equals("N")) {
 
-                ansewer =  "h" + "o";
+                ansewer = "h" + "o";
                 PillBoxHistory.put(day, ansewer);
               } else {
-                ansewer =   "h" + "or";
+                ansewer = "h" + "or";
                 PillBoxHistory.put(day, ansewer);
 
               }
 
-
             }
 
           }
-        }
-        else {
+        } else {
           System.out.println("il est trop tot pour prendre le traitement !!Reessayer plus tard");
-          System.out.println("heure de prise :"+dosTime);
-          System.out.println("heure actuelle :"+maintenant);
+          System.out.println("heure de prise :" + dosTime);
+          System.out.println("heure actuelle :" + maintenant);
           System.exit(0);
         }
-         if (PillBox.isAccepted(ansewer) ){
-         
-      System.out.println("sequence enregistrée avec succes!!");
-      System.out.println(ansewer);
-      day = it.next();
+        if (PillBox.isAccepted(ansewer)) {
 
-    } else {
-       System.out.println(ansewer);
-       System.out.println("sequence de reponses non acceptée !!");
-     
-    }
+          System.out.println("sequence enregistrée avec succes!!");
+          System.out.println(ansewer);
+          day = it.next();
+          hasNext = it.hasNext();
 
+        } else {
+          System.out.println(ansewer);
+          System.out.println("sequence de reponses non acceptée !!");
+
+        }
+
+      } else {
+        day = it.next();
+        hasNext = it.hasNext();
       }
-      else{
-        day =it.next() ;
-      }
-      
+
     }
+    String[] jours = new String[7];
+    String[] medicaments = {};
+    for (String elt : dosingdayMap.keySet()) {
+      medicaments = Arrays.copyOf(medicaments, medicaments.length + 1);
+      medicaments[medicaments.length - 1] = elt;
+    }
+    ;
+    PrintPillBox printPillBox = new PrintPillBox(medicaments);
 
   }
-  String[] jours = new String[7];
-String[] medicaments = new String[7];
-utils.PrintPillBox printPillBox=new utils.PrintPillBox();
 
 }

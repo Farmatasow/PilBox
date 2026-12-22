@@ -6,9 +6,22 @@ import java.awt.*;
 import java.time.DayOfWeek;
 
 public class PrintPillBox {
-public PrintPillBox() {
+    private String[] jours = {
+            DayOfWeek.MONDAY.toString(),
+            DayOfWeek.TUESDAY.toString(),
+            DayOfWeek.WEDNESDAY.toString(),
+            DayOfWeek.THURSDAY.toString(),
+            DayOfWeek.FRIDAY.toString(),
+            DayOfWeek.SATURDAY.toString(),
+            DayOfWeek.SUNDAY.toString()
+    };
+    private String[] medicaments;
+
+    public PrintPillBox(String[] medicaments) {
+        this.afficher(jours, medicaments);
     }
-    public  void afficher(String[] jours, String[] medicaments) {
+
+    public void afficher(String[] jours, String[] medicaments) {
 
         JFrame fenetre = new JFrame("Mon Pilulier");
         fenetre.setSize(1000, 350);
@@ -18,14 +31,12 @@ public PrintPillBox() {
         JPanel principal = new JPanel(new BorderLayout(15, 20));
         principal.setBackground(new Color(240, 245, 255));
         principal.setBorder(
-            BorderFactory.createEmptyBorder(25, 25, 25, 25)
-        );
+                BorderFactory.createEmptyBorder(25, 25, 25, 25));
 
         // Titre
         JLabel titre = new JLabel(
-            "MON PILULIER HEBDOMADAIRE",
-            SwingConstants.CENTER
-        );
+                "MON PILULIER HEBDOMADAIRE",
+                SwingConstants.CENTER);
 
         titre.setFont(new Font("Arial", Font.BOLD, 25));
         titre.setForeground(new Color(30, 70, 150));
@@ -53,15 +64,14 @@ public PrintPillBox() {
         entete.setPreferredSize(new Dimension(100, 50));
 
         // Centrage des médicaments
-        DefaultTableCellRenderer centre =
-            new DefaultTableCellRenderer();
+        DefaultTableCellRenderer centre = new DefaultTableCellRenderer();
 
         centre.setHorizontalAlignment(JLabel.CENTER);
 
         for (int i = 0; i < tableau.getColumnCount(); i++) {
             tableau.getColumnModel()
-                   .getColumn(i)
-                   .setCellRenderer(centre);
+                    .getColumn(i)
+                    .setCellRenderer(centre);
         }
 
         JScrollPane scroll = new JScrollPane(tableau);
