@@ -1,7 +1,0 @@
--sourcepath
-src
--cp
-.:lib/json-20260814.jar
-src/PilulierMain.java
--d
-classes

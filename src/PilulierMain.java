@@ -28,6 +28,15 @@ public class PilulierMain {
         System.out.println("An error occurred while writing to the file.");
         e.printStackTrace();
       }
+    } else {
+      try {
+        FileWriter writer = new FileWriter("PillBoxHistory.txt", true);
+
+      } catch (IOException e) {
+        System.out.println("An error occurred while writing to the file.");
+        e.printStackTrace();
+      }
+
     }
 
   }
@@ -80,6 +89,14 @@ public class PilulierMain {
     // recuperation des donnees deja configure
     String line = null;
 
+    /**
+     * this method allow to read the PillBoxhistory.txt and fill the map with the
+     * historic of the medication
+     * 
+     * @param file
+     * @param dosingdayMap
+     * @param PillBoxHistory
+     */
   }
 
   public static boolean medicationIstaken(DayOfWeek day, Map<DayOfWeek, String> PillBoxHistory) {
@@ -87,6 +104,21 @@ public class PilulierMain {
       return true;
     }
     return false;
+  }
+
+  /**
+   * Allow to cleean the PillboxHistory.xt when we are sunday
+   * 
+   * @param day
+   * @param PillBoxHistory
+   */
+  public static void cleanPillBoxHistory(Map<DayOfWeek, String> PillBoxHistory) {
+    if (PillBoxHistory.containsKey(DayOfWeek.SUNDAY)) {
+      for (DayOfWeek day : PillBoxHistory.keySet()) {
+        PillBoxHistory.remove(day);
+      }
+    }
+    // suppression du contenue du file
   }
 
   public static void main(String[] args) throws InterruptedException, IOException {
@@ -153,16 +185,6 @@ public class PilulierMain {
               String valString = "";
 
               LocalDateTime date = null;
-              // for (LocalDateTime elt : dosingdayMap.keySet()) {
-              // if (elt.getDayOfWeek() == day) {
-              // value = "x";
-              // date = elt;
-              // valString = dosingdayMap.get(elt);
-
-              // }
-
-              // }
-
               PillBoxHistory.put(day, "x");
 
             }
@@ -174,19 +196,6 @@ public class PilulierMain {
 
             str = PillBox.ScannValue();
             if (str.equals("o")) {
-              // String value = "";
-              // String valString = "";
-
-              // LocalDateTime date = null;
-              // for (LocalDateTime elt : dosingdayMap.keySet()) {
-              // if (elt.getDayOfWeek() == day) {
-              // value = "x";
-              // date = elt;
-              // valString = dosingdayMap.get(elt);
-
-              // }
-
-              // }
 
               // ne jamais modifier quant on est entraint de parcourir une maps sinon risque
               // de ConcurrentModificationException
@@ -247,6 +256,7 @@ public class PilulierMain {
       }
 
     }
+    cleanPillBoxHistory(PillBoxHistory);
     String[] jours = new String[7];
     String[] medicaments = {};
     readPillboxHistory("PillBoxHistory.txt", dosingdayMap, PillBoxHistory);
