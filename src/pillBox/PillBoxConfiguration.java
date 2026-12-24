@@ -115,8 +115,8 @@ public class PillBoxConfiguration {
 
                 String[] tab = line.split(";");
 
-                String medicament = tab[0];
-                LocalDateTime date = LocalDateTime.parse(tab[1]);
+                LocalDateTime date = LocalDateTime.parse(tab[0]);
+                String medicament = tab[1];
 
                 dosTimeMap.put(date, medicament);
                 dosdayMap.put(date.getDayOfWeek(), date);

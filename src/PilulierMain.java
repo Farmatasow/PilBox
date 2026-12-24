@@ -159,6 +159,8 @@ public class PilulierMain {
     while (hasNext) {
       readPillboxHistory("PillBoxHistory.txt", dosingdayMap, PillBoxHistory);
       // jour ur j et medicament non encore pris pour ce jour
+      // TODO essayer de changer la condition pour que daans configure.txt il est y
+      // est plusieur jours enregistrer
       if (dosingTimeMap.get(day).getDayOfMonth() == maintenant.getDayOfMonth()
           && !(medicationIstaken(day, PillBoxHistory))) {
         System.out.println("Hi! today it's " + day);
@@ -245,7 +247,10 @@ public class PilulierMain {
 
         }
         // ecrire les mis a jours ddu map dans le file
+        // TODO ne pas oublier de verifier Dimanche si le clean marche bien
+        cleanPillBoxHistory(PillBoxHistory);
         writePillBoxHistory(PillBoxHistory);
+
       } else {
         if (medicationIstaken(day, PillBoxHistory)) {
           System.out.println("le medicament est deja pris pour aujourd' hui.à demain! ");
