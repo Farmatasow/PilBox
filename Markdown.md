@@ -1,17 +1,34 @@
-# Introduction
 
-# 1 )Commandes d'execution
-# automate et language regulier
-# Bibliotheque et tecchnologie itulisee
-to do list
-ajouter al version graphique .
- terminer par l'interface graphique
-faire le benevolat al'afev
-our le cv :
-mettre formations et certifications 
-mettre projet personnel deux project et lien git hub
-mrtttre ptroject universitaire
-mettre engagment associatif
-//faire la documentation de  toute les methodes  et sequencer le plus possibles les codes trop longue
-//creeer  un fichier pour la bonne configuration des fichier deja pris
-faire le readme
+
+# Présentation du projet
+
+## Introduction
+
+Dans le cadre de ce projet personnel, j'ai entrepris de développer une application de gestion et de suivi de la prise de médicaments à l'aide d'un pilulier intelligent (*Smart Pill Box*).
+
+Le suivi régulier d'un traitement médicamenteux est essentiel pour garantir son efficacité. Cependant, respecter les horaires de prise prescrits peut parfois être difficile, notamment lorsque le traitement comporte plusieurs médicaments ou des horaires différents selon les jours de la semaine.
+
+L'objectif de ce projet est de concevoir un système intelligent permettant de faciliter le suivi des prises médicamenteuses, de rappeler à l'utilisateur ses horaires de traitement et de suivre le déroulement des prises.
+
+L'application, développée en Java, repose notamment sur l'utilisation d'un automate déterministe permettant de contrôler et de valider les séquences de réponses de l'utilisateur. Elle intègre également un mécanisme de configuration des horaires de prise, une gestion des médicaments associés à chaque journée ainsi qu'un système d'enregistrement de l'historique des prises et d'une interface graphique qui permet d'fficher l'etat du pililuer (medicaments ou pas au cours de la semaine).
+
+À travers ce projet, je souhaite mettre en pratique mes connaissances en programmation orientée objet, en structures de données , en Automate et language et surtout à la mise en place d'Agorithmes, tout en développant une solution informatique répondant à un besoin concret du quotidien.
+Grâce à la structure orientée objet de l'application, il serait possible de  la faire évoluer en plusiers version
+
+## Perspectives d'évolution 1
+
+Ce projet constitue une première étape dans la conception d'un pilulier intelligent. Bien que la version actuelle soit principalement développée sous forme logicielle en Java, j'envisage à terme de lui donner une dimension matérielle en intégrant une carte Arduino.
+
+L'objectif serait de concevoir un véritable pilulier automatisé capable d'interagir physiquement avec l'utilisateur. Cette évolution pourrait notamment permettre :
+- **La gestion physique des compartiments** : associer chaque compartiment du pilulier à un jour ou à un horaire de prise.
+- **Les rappels automatisés** : utiliser des signaux lumineux ou sonores pour avertir l'utilisateur lorsqu'il est temps de prendre son traitement.
+- **La détection des prises** : intégrer des capteurs permettant de détecter l'ouverture des compartiments et de suivre leur utilisation.
+- **La communication entre Java et Arduino** : établir une communication entre l'application Java et la carte Arduino afin de synchroniser les informations et les événements du pilulier.
+
+Cette partie matérielle n'a pas encore été réalisée. Sa mise en œuvre nécessiterait d'approfondir mes connaissances en électronique, en programmation embarquée et dans l'utilisation des microcontrôleurs. Il s'agit donc d'une perspective d'évolution que je souhaite explorer progressivement, au fur et à mesure de l'acquisition de nouvelles compétences.
+
+À terme, mon ambition est de faire évoluer ce projet d'une application de gestion logicielle vers un véritable objet connecté, associant programmation, électronique et automatisation.
+
+
+
+

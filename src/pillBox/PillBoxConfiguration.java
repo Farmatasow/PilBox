@@ -1,14 +1,7 @@
 package pillBox;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.UnsupportedEncodingException;
+
+import java.io.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
@@ -24,25 +17,24 @@ public class PillBoxConfiguration {
     private Map<LocalDateTime,String> dosTimeMap = new LinkedHashMap<>();
     private Map<DayOfWeek, LocalDateTime> dosdayMap = new LinkedHashMap<>();
     private List<String> medoc = new ArrayList<>();
+    private File F = new File("configuration.txt");
 
-    public PillBoxConfiguration() {
-        this.dosdayMap = dosdayMap;
-        this.dosTimeMap = dosTimeMap;
-
+    public PillBoxConfiguration() throws IOException {
         this.configure();
 
     }
 
     /**
-     * this method alllow to configure the pillBox ;save the day of the week ,the
+     * this method allow to configure the pillBox ;save the day of the week ,the
      * medicament of every single day in a file
+     * @throws IOException 
      */
-    private void configure() {
+    private void configure() throws IOException {
 
-        File F = new File("configuration.txt");
+      //
         if (!F.exists()) {
             System.out.println("c'est parti pour la configuration");
-            try {
+          
 
                 System.out.println(
                         "veuillez entrer la date du premier lundi de prise de prise Au format jj/MM/AAAA HH:mm :");
@@ -64,51 +56,18 @@ public class PillBoxConfiguration {
                     dateHeure = dateHeure.plusDays(1);
 
                     dosTimeMap.put(dateHeure, str);
-                    System.out.println(dateHeure.getDayOfWeek());
+                   
                     dosdayMap.put(dateHeure.getDayOfWeek(), dateHeure);
 
                 }
-                F.createNewFile();
-                FileWriter writer = new FileWriter(F);
-                BufferedWriter bufWriter = new BufferedWriter(writer);
-                for (Map.Entry<LocalDateTime, String> entry : dosTimeMap.entrySet()) {
-                    bufWriter.write(entry.getKey() + ";" + entry.getValue());
-                    bufWriter.newLine();
-                }
-                bufWriter.close();
+                writeFile();
 
-            } catch (IOException e) {
 
-                e.printStackTrace();
-            }
+            
         } else {
             System.out.println("Le systeme est déja configuré");
-
-            try (BufferedReader bReader = new BufferedReader(
-                    new InputStreamReader(new FileInputStream(F), "UTF-8"))) {
-
-                String line;
-
-                while ((line = bReader.readLine()) != null) {
-
-                    String[] tab = line.split(";");
-
-                    String medicament = tab[0];
-                    LocalDateTime date = LocalDateTime.parse(tab[1]);
-
-                    dosTimeMap.put(date, medicament);
-                    dosdayMap.put(date.getDayOfWeek(), date);
+            readFile();
                 }
-            }
-
-            catch (IOException e) {
-
-                e.printStackTrace();
-            }
-            // recuperation des donnees deja configure
-            String line = null;
-
-        }
 
     }
 
@@ -144,10 +103,64 @@ public class PillBoxConfiguration {
     }
 
     public void replaceValue(String value) {
-        
     }
-    // compare rdeux date revient pour chaque joures recuperer la l'heure faire les
-    // comparaisons avec lh actuelle
-    // puis au jours comment tout dabort ar comparer les aujourd'ui et celle q na si
-    // je veux acce
+    /*
+     * cette methode permet de lire le fichier de configuration et de recuperer
+     */
+    private void readFile(){
+        try (BufferedReader bReader = new BufferedReader(
+                    new InputStreamReader(new FileInputStream(F), "UTF-8"))) {
+
+                String line;
+
+                while ((line = bReader.readLine()) != null) {
+
+                    String[] tab = line.split(";");
+
+                    String medicament = tab[0];
+                    LocalDateTime date = LocalDateTime.parse(tab[1]);
+
+                    dosTimeMap.put(date, medicament);
+                    dosdayMap.put(date.getDayOfWeek(), date);
+                }
+            }
+
+            catch (IOException e) {
+
+                e.printStackTrace();
+            }
+            // recuperation des donnees deja configure
+            String line = null;
+
+    }
+    private void writeFile() throws IOException{
+        
+ try {
+    F.createNewFile();
+ } catch (IOException e) {
+    // TODO Auto-generated catch block
+    e.printStackTrace();
+ }
+                FileWriter writer;
+                 writer = new FileWriter(F);
+                
+                try {
+                    writer = new FileWriter(F);
+                } catch (IOException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+                BufferedWriter bufWriter = new BufferedWriter(writer);
+                for (Map.Entry<LocalDateTime, String> entry : dosTimeMap.entrySet()) {
+                    try {
+                        bufWriter.write(entry.getKey() + ";" + entry.getValue());
+                    } catch (IOException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                    }
+                    bufWriter.newLine();
+                }
+                bufWriter.close();
+    }
+
 }
