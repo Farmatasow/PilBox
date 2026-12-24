@@ -23,7 +23,7 @@ public class PrintPillBox {
 
     public void afficher(String[] jours, String[] medicaments) {
 
-        JFrame fenetre = new JFrame("PillBox");
+        JFrame fenetre = new JFrame("PillBox+-");
         fenetre.setSize(1000, 350);
         fenetre.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         fenetre.setLocationRelativeTo(null);
