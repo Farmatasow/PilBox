@@ -18,7 +18,7 @@ Grâce à la structure orientée objet de l'application, il serait possible de  
 ## Perspectives d'évolution 
 ### Perspectives 1
 Cette premiere version constitue une premiere ètape dans la conception de versions plus avancée du pilulier .
-Il est envisageable à terme de passer d'un medicament par jours actuellement à trois prises par jours ,d 'etendre à des automates non determiistes grace à la modularité du project ect ...
+Il est envisageable à terme de passer d'un medicament par jours actuellement à trois prises par jours ,d 'etendre à des automates non deterministes grace à la modularité du project ect ...
 ### Perspective 2
 Ce projet constitue une première étape dans la conception d'un pilulier intelligent. Bien que la version actuelle soit principalement développée sous forme logicielle en Java, j'envisage à terme de lui donner une dimension matérielle en intégrant une carte Arduino.
 
@@ -63,3 +63,62 @@ Cette partie matérielle n'a pas encore été réalisée. Sa mise en œuvre néc
 - Conservation des informations pendant le cycle hebdomadaire.
 - Prévention des doubles déclarations de prise.
 
+# utilisation
+
+
+
+
+## 1. Récupération du projet
+
+Cloner le dépôt GitHub :
+
+```bash
+git clone <URL_DU_DEPOT>
+cd <NOM_DU_PROJET>
+```
+
+## 2. Compilation
+
+
+Compiler les sources Java :
+
+```bash
+javac -sourcepath src -cp ".:lib/json-20260814.jar" src/PilulierMain.java -d classes
+```
+
+*Adapter le chemin du fichier principal à l'organisation réelle du projet.*
+
+## 3. Exécution
+
+Lancer l'application :
+
+```bash
+java -classpath classes:lib/json-20260814.jar PilulierMain
+
+```
+
+## 4. Génération de la Javadoc
+
+Générer la documentation technique à partir des commentaires Javadoc :
+
+```bash
+javadoc -d docs -sourcepath src src/PilulierMain.java
+```
+
+La documentation HTML sera générée dans le répertoire `docs/`.
+
+## 5. Création du fichier JAR
+
+Créer un fichier JAR contenant les classes compilées :
+
+```bash
+jar --create --file Pilulier.jar --main-class PilulierMain -C bin .
+```
+
+## 6. Exécution du fichier JAR
+
+Lancer directement l'application à partir du fichier JAR :
+
+```bash
+java -jar Pilulier.jar
+```

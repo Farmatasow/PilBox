@@ -9,7 +9,7 @@ import automates.pililuerDeterministe.PilulierD;
 import pillBox.*;
 
 public class PilulierMain {
-  // TODO si le jours est deja dans le fichier ne pas le reecrire
+
   /**
    * this method allow to write on the PillBoxhistory.txt the historic of the
    * medication in the Map
@@ -32,6 +32,14 @@ public class PilulierMain {
 
   }
 
+  /**
+   * this method allow to read the PillBoxhistory.txt and fill the map with the
+   * historic of the medication
+   * 
+   * @param file
+   * @param dosingdayMap
+   * @param PillBoxHistory
+   */
   private static void readPillboxHistory(String file, Map<LocalDateTime, String> dosingdayMap,
       Map<DayOfWeek, String> PillBoxHistory) {
     try (BufferedReader bReader = new BufferedReader(
