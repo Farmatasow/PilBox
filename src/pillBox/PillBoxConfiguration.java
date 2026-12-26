@@ -9,6 +9,10 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 import java.util.*;
 
+/**
+ * this class Alllow to configure the the medication on configure.txt
+ * PillBoxConfiguration
+ */
 public class PillBoxConfiguration {
 
     // permet dentrer les horaire de prises et le traitement a prendre les donnes
@@ -132,6 +136,11 @@ public class PillBoxConfiguration {
 
     }
 
+    /**
+     * this method allow to write on configure.txt the content of dosingtimemap
+     * 
+     * @throws IOException
+     */
     private void writeFile() throws IOException {
 
         try {

@@ -11,6 +11,11 @@ import java.util.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+/**
+ * this classe is an DFA (deterministe final automaton) that alllow to check the
+ * sequences of character
+ * PilulierD
+ */
 public class PilulierD extends Pillulier {
   public PilulierD(String fileName) throws FileNotFoundException {
     super(fileName);
@@ -91,58 +96,59 @@ public class PilulierD extends Pillulier {
   }
 
   /**
-   * this method allow to check if the word is accepted or not
+   * this method allow to check if the word is accepted or not by an
+   * DFA(deterministz final automate)
    * 
-   * @param word a sequence of caracters
-   * @return boolean true when the word is accepted
+   * @param word a sequence of caracters to test
+   * @return boolean true when the word is accepted by the DFA
    */
-  
-public boolean isAccepted(String word) {
+
+  public boolean isAccepted(String word) {
 
     String state = "s0"; // État initial
 
     int i = 0;
 
     while (i < word.length()) {
-        
 
-        JSONObject contenu = this.getATransition(state);
+      JSONObject contenu = this.getATransition(state);
 
-        String symbol = word.substring(i, i + 1);
+      String symbol = word.substring(i, i + 1);
 
-        // Vérifier si une transition existe pour ce symbole
-        if (!contenu.has(symbol)) {
-            return false;
-        }
+      // Vérifier si une transition existe pour ce symbole
+      if (!contenu.has(symbol)) {
+        return false;
+      }
 
-        // Récupérer l'état suivant
-        state = contenu.getString(symbol);
+      // Récupérer l'état suivant
+      state = contenu.getString(symbol);
 
-        System.out.println("État : " + state
-                + " | Symbole : " + symbol);
+      System.out.println("État : " + state
+          + " | Symbole : " + symbol);
 
-        i++;
+      i++;
     }
 
     // Vérifier si l'état final atteint est un état final de l'automate
     return isIn(finalStates, state);
-}
+  }
+
   /**
    * checked if an string is in the jsonarray
    * 
    * @param finalStates array of state
    * @param c
-   * @return
+   * @return true when c is in the finalStates
    */
   private boolean isIn(JSONArray finalStates, String c) {
 
     for (int i = 0; i < finalStates.length(); i++) {
-      if (c.equals( finalStates.getString(i)) ){
+      if (c.equals(finalStates.getString(i))) {
         return true;
       }
 
     }
     return false;
   }
-  
+
 }

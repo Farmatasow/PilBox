@@ -9,15 +9,15 @@ import pillBox.Medication;
 
 import java.io.FileReader;
 import java.io.FileWriter;
-import java.io.InputStream;
-import java.io.File;
+import java.io.*;
 import java.io.FileNotFoundException;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.*;
 import java.util.*;
 
-import utils.* ;
+import utils.*;
 
 public abstract class Pillulier {
     public Map<String, Object> dicTransitions;
@@ -27,9 +27,9 @@ public abstract class Pillulier {
     protected JSONObject dictObject;
     protected JSONArray finalStates;
     protected JSONArray initialStates;
-    private JSONObject P ;
-    private Box[] pillBoxs ;
-    private Boolean OPEN=false ;
+    private JSONObject P;
+    private Box[] pillBoxs;
+    private Boolean OPEN = false;
 
     /*
      * dans cette classe on chargevl'automate avec le fichier json ,afficher un
@@ -42,13 +42,13 @@ public abstract class Pillulier {
         this.alphabet = alphabet;
         this.fileName = fileName;
         this.initialStates = initialStates;
-        this.pillBoxs =new Box[7] ;
-        //initialisations du  pilulier
-        for (int i=0;i<=6;i++){
-            pillBoxs[i]=new Box();
+        this.pillBoxs = new Box[7];
+        // initialisations du pilulier
+        for (int i = 0; i <= 6; i++) {
+            pillBoxs[i] = new Box();
         }
 
-        //ajout des jours de la semaine
+        // ajout des jours de la semaine
         pillBoxs[0].addDay(DayOfWeek.MONDAY);
         pillBoxs[1].addDay(DayOfWeek.TUESDAY);
         pillBoxs[2].addDay(DayOfWeek.WEDNESDAY);
@@ -58,11 +58,10 @@ public abstract class Pillulier {
 
         pillBoxs[6].addDay(DayOfWeek.SUNDAY);
 
+        FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src//utils/PillBoxDeterministe.json");
+        this.P = new JSONObject(new JSONTokener(reader));
 
-         FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src//utils/PillBoxDeterministe.json");
-        this. P = new JSONObject(new JSONTokener(reader));
-
-    this.dictObject = P.getJSONObject("transitions");
+        this.dictObject = P.getJSONObject("transitions");
 
         this.charAutomate();
         this.finalStates = P.getJSONArray("finalStates");
@@ -82,30 +81,16 @@ public abstract class Pillulier {
             dicTransitions = P.getJSONObject("transitions").toMap();
             JSONObject dictObject = P.getJSONObject("transitions");
             System.out.println(dictObject.toString());
-            //affichache des cles
-           
+            // affichache des cles
 
-Iterator<String> keys = dictObject.keys();
-
-
-
-
-/*while (keys.hasNext()) {
-    String key = keys.next();
-
-    JSONObject contenu = dictObject.getJSONObject(key);
-
-    System.out.println("Clé : " + key);
-    System.out.println("Contenu : " + contenu);
-}*/
-
+            Iterator<String> keys = dictObject.keys();
 
             states = P.getJSONArray("states");
             alphabet = P.getJSONArray("alphabet");
             finalStates = P.getJSONArray("finalStates");
 
             System.out.println("Affichage des donnée de l'automate");
-            //contenue de chaque cles
+            // contenue de chaque cles
             JSONObject transitions = P.getJSONObject("transitions");
 
             while (entries.hasNext()) {
@@ -130,8 +115,9 @@ Iterator<String> keys = dictObject.keys();
     public abstract boolean isCorrectNFA();
 
     /**
+     * allow to get dict OBject
      * 
-     * @return
+     * @return the dict object
      */
     public JSONObject getdictOblect() {
         return this.dictObject;
@@ -146,6 +132,7 @@ Iterator<String> keys = dictObject.keys();
     }
 
     /**
+     * allow to get the Keys of all transitions
      * 
      * @return
      */
@@ -160,18 +147,20 @@ Iterator<String> keys = dictObject.keys();
      */
     public JSONObject getATransition(String key) {
         JSONObject contenu = dictObject.getJSONObject(key);
-        return contenu ;
+        return contenu;
     }
 
     /**
+     * alllow to get the finale states
      * 
-     * @return
+     * @return the finales states
      */
     public JSONArray getFinalStateArray() {
         return this.finalStates;
     }
 
     /**
+     * to get the initial state
      * 
      * @return
      */
@@ -189,29 +178,49 @@ Iterator<String> keys = dictObject.keys();
         return str;
 
     }
-    public void  addMedications(DayOfWeek day ,Medication m,LocalDateTime tDateTime){
 
-       for (int i=0;i<=6;i++){
-        
-        if(pillBoxs[i].getDayOfWeeks().equals(day)){
-            pillBoxs[i].addMedication(m);
-        
+    /**
+     * this method is to add an medications on the pillBox to the corresponding day
+     * 
+     * @param day       the corresponding day
+     * @param m         the medication to add
+     * @param tDateTime the Locale date time
+     */
+    public void addMedications(DayOfWeek day, Medication m, LocalDateTime tDateTime) {
+
+        for (int i = 0; i <= 6; i++) {
+
+            if (pillBoxs[i].getDayOfWeeks().equals(day)) {
+                pillBoxs[i].addMedication(m);
+
+            }
         }
-       }
     }
- public void OpenBox(DayOfWeek day){
-    for (int i=0;i<=6;i++){
-      //  System.out.println(pillBoxs[i].getDayOfWeeks());
-        if(pillBoxs[i].getDayOfWeeks().equals(day)){
-    OPEN =true ;
+
+    /**
+     * allow to open the Box
+     * 
+     * @param day the day to open
+     */
+    public void OpenBox(DayOfWeek day) {
+        for (int i = 0; i <= 6; i++) {
+            // System.out.println(pillBoxs[i].getDayOfWeeks());
+            if (pillBoxs[i].getDayOfWeeks().equals(day)) {
+                OPEN = true;
+            }
         }
- }
- }
- public void CloseBox(DayOfWeek day){
-    for (int i=0;i<=6;i++){
-        if(pillBoxs[i].getDayOfWeeks().equals(day)&& OPEN==true){
-    OPEN =false ;
+    }
+
+    /**
+     * this method allow to close the box
+     * 
+     * @param day the corresponding day to close on the pillBox
+     */
+    public void CloseBox(DayOfWeek day) {
+        for (int i = 0; i <= 6; i++) {
+            if (pillBoxs[i].getDayOfWeeks().equals(day) && OPEN == true) {
+                OPEN = false;
+            }
         }
- }
- }
+    }
 }
