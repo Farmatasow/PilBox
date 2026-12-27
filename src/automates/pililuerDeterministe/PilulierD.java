@@ -29,7 +29,7 @@ public class PilulierD extends Pillulier {
    * @return true all state have an not empty transition and the trensitions
    *         should be different to epsilon
    */
-  public boolean allStateAnNotEmptyTransitionsDFA() {
+  private boolean allStateAnNotEmptyTransitionsDFA() {
     // List <String> stateString = (List<String>) states ;
     // for (String elt : stateString){
     // if( !(dicTransitions.keySet().contains(elt))){

@@ -58,7 +58,7 @@ public abstract class Pillulier {
 
         pillBoxs[6].addDay(DayOfWeek.SUNDAY);
 
-        FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src//utils/PillBoxDeterministe.json");
+        FileReader reader = new FileReader("src/PillBoxDeterministe.json");
         this.P = new JSONObject(new JSONTokener(reader));
 
         this.dictObject = P.getJSONObject("transitions");
@@ -74,7 +74,7 @@ public abstract class Pillulier {
     public void charAutomate() {
 
         try {
-            FileReader reader = new FileReader("/home/farmata-sall/ProjetPerso/Perso/src/PillBoxDeterministe.json");
+            FileReader reader = new FileReader("src/PillBoxDeterministe.json");
             JSONObject P = new JSONObject(new JSONTokener(reader));
             Iterator<String> entries = P.keys();
 

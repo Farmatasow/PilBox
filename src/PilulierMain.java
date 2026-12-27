@@ -126,7 +126,7 @@ public class PilulierMain {
     LocalDateTime maintenant = LocalDateTime.now();
     maintenant.getHour();
     PilulierD PillBox;
-    PillBox = new PilulierD("/home/farmata-sall/ProjetPerso/Perso/src//utils/PillBoxDeterministe.json");
+    PillBox = new PilulierD("/utils/PillBoxDeterministe.json");
 
     Map<DayOfWeek, String> PillBoxHistory;
     PillBoxHistory = new HashMap<>();
