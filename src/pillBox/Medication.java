@@ -15,5 +15,8 @@ public class Medication {
     public String getName() {
         return this.name;
     }
+    public String getPrescribedDose(){
+        return this.PrescribedDose ;
+    }
 
 }

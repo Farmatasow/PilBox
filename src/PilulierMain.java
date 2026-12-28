@@ -29,8 +29,10 @@ public class PilulierMain {
         e.printStackTrace();
       }
     } else {
+      File F = new File("PillBoxHistory.txt");
       try {
-        FileWriter writer = new FileWriter("PillBoxHistory.txt", true);
+        FileWriter writer = new FileWriter(F);
+        writer.close();
 
       } catch (IOException e) {
         System.out.println("An error occurred while writing to the file.");
@@ -49,7 +51,7 @@ public class PilulierMain {
    * @param dosingdayMap
    * @param PillBoxHistory
    */
-  private static void readPillboxHistory(String file, Map<LocalDateTime, String> dosingdayMap,
+  private static void readPillboxHistory(String file, Map<LocalDateTime, Medication> dosingdayMap,
       Map<DayOfWeek, String> PillBoxHistory) {
     try (BufferedReader bReader = new BufferedReader(
         new InputStreamReader(new FileInputStream(file), "UTF-8"))) {
@@ -62,6 +64,7 @@ public class PilulierMain {
 
         DayOfWeek day = DayOfWeek.valueOf(tab[0].trim());
         String medicament = tab[1];
+        String prescribedDoseString = "";
         PillBoxHistory.put(day, medicament);
 
         String value = "";
@@ -72,12 +75,12 @@ public class PilulierMain {
           if (elt.getDayOfWeek() == day) {
             value = "x";
             date = elt;
-            valString = dosingdayMap.get(elt);
+            valString = dosingdayMap.get(elt).getName();
 
           }
 
         }
-        dosingdayMap.put(date, medicament);
+        dosingdayMap.put(date, new Medication(medicament, prescribedDoseString));
 
       }
     }
@@ -113,10 +116,12 @@ public class PilulierMain {
    * @param PillBoxHistory
    */
   public static void cleanPillBoxHistory(Map<DayOfWeek, String> PillBoxHistory) {
-    if (PillBoxHistory.containsKey(DayOfWeek.SUNDAY)) {
-      for (DayOfWeek day : PillBoxHistory.keySet()) {
-        PillBoxHistory.remove(day);
-      }
+    LocalDateTime date1=LocalDateTime.now();
+    LocalDateTime date2 = LocalDateTime.of(date1.getYear(),date1.getMonth() , date1.getMonthValue(), 23, 59, 59);
+    if (PillBoxHistory.containsKey(DayOfWeek.SUNDAY) && LocalDateTime.now().isEqual((LocalDateTime.now().with(DayOfWeek.SUNDAY)))) {
+
+      PillBoxHistory.clear();
+
     }
     // suppression du contenue du file
   }
@@ -133,7 +138,7 @@ public class PilulierMain {
     // ajout des horaires de prise de chaque jours
     PillBoxConfiguration configure = new PillBoxConfiguration();
     Map<DayOfWeek, LocalDateTime> dosingTimeMap = new LinkedHashMap<>();
-    Map<LocalDateTime, String> dosingdayMap = new LinkedHashMap<>();
+    Map<LocalDateTime, Medication> dosingdayMap = new LinkedHashMap<>();
     dosingTimeMap = configure.getDayMap();
     dosingdayMap = configure.getdosMap();
 
@@ -144,133 +149,134 @@ public class PilulierMain {
     for (DayOfWeek elt : dosingTimeMap.keySet()) {
       System.out.println(elt + " : " + dosingTimeMap.get(elt));
     }
+    // fill the PillBox
     System.out.println("medicament et date de prise");
     for (LocalDateTime elt : dosingdayMap.keySet()) {
-      System.out.println(elt + " : " + dosingdayMap.get(elt));
-      // PillBox.addMedications(dosingdayMap.get(elt).getDayOfWeek(), new
-      // Medication(elt), maintenant);
+      System.out.println(elt + " : " + dosingdayMap.get(elt).getName());
+      PillBox.addMedications(elt.getDayOfWeek(), dosingdayMap.get(elt), maintenant);
     }
 
     String ansewer = "";
     String str = "";
     boolean hasNext = true;
     Iterator<DayOfWeek> it = dosingTimeMap.keySet().iterator();
-    DayOfWeek day = it.next();
-    while (hasNext) {
-      readPillboxHistory("PillBoxHistory.txt", dosingdayMap, PillBoxHistory);
-      // jour ur j et medicament non encore pris pour ce jour
-      // TODO essayer de changer la condition pour que daans configure.txt il est y
-      // est plusieur jours enregistrer
-      if (dosingTimeMap.get(day).getDayOfMonth() == maintenant.getDayOfMonth()
-          && !(medicationIstaken(day, PillBoxHistory))) {
-        System.out.println("Hi! today it's " + day);
-        LocalDateTime dosTime = dosingTimeMap.get(day);
+    readPillboxHistory("PillBoxHistory.txt", dosingdayMap, PillBoxHistory);
+    // jour ur j et medicament non encore pris pour ce jour
+    // TODO essayer de changer la condition pour que daans configure.txt il est y
+    // est plusieur jours enregistrer
+    if (!(medicationIstaken(maintenant.getDayOfWeek(), PillBoxHistory))) {
+      System.out.println(maintenant.getDayOfWeek());
 
-        // recuperer le champs heures
-        System.out.println("your medication time is :" + dosTime.getHour() + ":" + dosTime.getMinute());
+      System.out.println("Hi! today it's " + maintenant.getDayOfWeek());
+      LocalDateTime dosTime = dosingTimeMap.get(maintenant.getDayOfWeek());
 
-        maintenant = LocalDateTime.now();
-        System.out.println("  now it's:" + maintenant.getHour() + ":" + maintenant.getMinute());
+      // recuperer le champs heures
+      System.out.println("your medication time is :" + dosTime.getHour() + ":" + dosTime.getMinute());
 
-        if ((maintenant.getHour() >= dosTime.getHour())) {
-          PillBox.OpenBox(day);
-          if (maintenant.getHour() == dosTime.getHour()) {
+      maintenant = LocalDateTime.now();
+      System.out.println("  now it's:" + maintenant.getHour() + ":" + maintenant.getMinute());
 
-            System.out.println("Avez vous pris votre traitement ?repondez par p(pris)/N:");
-            str = PillBox.ScannValue();
-            // verfier la valeur saisie
-            ansewer = "h" + str;
-            if (str.equals("p")) {
+      if ((maintenant.getHour() >= dosTime.getHour())) {
+        // PillBox.OpenBox(day);
+        if (maintenant.getHour() == dosTime.getHour()) {
+          System.out.println("Vous etes à l'heure.");
+          System.out.println("Avez vous pris votre traitement ?repondez par p(pris)/N:");
+          str = PillBox.ScannValue();
+          // verfier la valeur saisie
+          ansewer = "h" + str;
+          if (str.equals("p")) {
 
-              ansewer = "h" + "or";
-              String value = "";
-              String valString = "";
+            ansewer = "h" + "or";
+            String value = "";
+            String valString = "";
 
-              LocalDateTime date = null;
-              PillBoxHistory.put(day, "x");
-
-            }
+            LocalDateTime date = null;
+            PillBoxHistory.put(maintenant.getDayOfWeek(), "x");
 
           }
 
-          if (maintenant.getHour() > dosTime.getHour()) {
-            System.out.println("Avez vous pris votre traitement ?rpeondez par o/N:");
+        }
 
-            str = PillBox.ScannValue();
-            if (str.equals("o")) {
+        if (maintenant.getHour() > dosTime.getHour()) {
+          System.out.println("L'heure de prise est passée!");
+          System.out.println("Avez vous pris votre traitement ?rpeondez par o(oui)/N(non):");
 
-              // ne jamais modifier quant on est entraint de parcourir une maps sinon risque
-              // de ConcurrentModificationException
+          str = PillBox.ScannValue();
+          if (str.equals("o")) {
 
-              ansewer = "h" + "or";
-              PillBoxHistory.put(day, "x");
+            // ne jamais modifier quant on est entraint de parcourir une maps sinon risque
+            // de ConcurrentModificationException
+
+            ansewer = "h" + "or";
+            PillBoxHistory.put(maintenant.getDayOfWeek(), "x");
+
+          } else {
+            // petit timer et rappel pour la prise du traitement
+            int i = 0;
+            while (i < 3 && str.equals("N")) {
+              str = PillBox.ScannValue();
+              i++;
+
+            }
+
+            // fin des rappels
+            if (i == 3 && str.equals("N")) {
+
+              ansewer = "h" + "o";
 
             } else {
-              // petit timer et rappel pour la prise du traitement
-              int i = 0;
-              while (i < 3 && str.equals("N")) {
-                str = PillBox.ScannValue();
-                i++;
-
-              }
-
-              // fin des rappels
-              if (i == 3 && str.equals("N")) {
-
-                ansewer = "h" + "o";
-
-              } else {
-                ansewer = "h" + "or";
-                PillBoxHistory.put(day, "x");
-
-              }
+              ansewer = "h" + "or";
+              PillBoxHistory.put(maintenant.getDayOfWeek(), "x");
 
             }
 
           }
-        } else {
-          System.out.println("il est trop tot pour prendre le traitement !!Reessayer plus tard");
-          System.out.println("heure de prise :" + dosTime);
-          System.out.println("heure actuelle :" + maintenant);
-          System.exit(0);
-        }
-        if (PillBox.isAccepted(ansewer)) {
-
-          System.out.println("sequence enregistrée avec succes!!");
-          System.out.println(ansewer);
-          day = it.next();
-          hasNext = it.hasNext();
-
-        } else {
-          System.out.println(ansewer);
-          System.out.println("sequence de reponses non acceptée !!");
 
         }
-        // ecrire les mis a jours ddu map dans le file
-        // TODO ne pas oublier de verifier Dimanche si le clean marche bien
-        cleanPillBoxHistory(PillBoxHistory);
-        writePillBoxHistory(PillBoxHistory);
+      } else {
+        System.out.println("il est trop tot pour prendre le traitement !!Reessayer plus tard");
+        System.out.println("heure de prise :" + dosTime);
+        System.out.println("heure actuelle :" + maintenant);
+        System.exit(0);
+      }
+      if (PillBox.isAccepted(ansewer)) {
+
+        System.out.println("sequence enregistrée avec succes!!");
+        System.out.println(ansewer);
+       
 
       } else {
-        if (medicationIstaken(day, PillBoxHistory)) {
-          System.out.println("le medicament est deja pris pour aujourd' hui.à demain! ");
-        }
+        System.out.println(ansewer);
+        System.out.println("sequence de reponses non acceptée !!");
 
-        day = it.next();
-        hasNext = it.hasNext();
       }
+      // ecrire les mis a jours ddu map dans le file
+      // TODO ne pas oublier de verifier Dimanche si le clean marche bien
 
+      writePillBoxHistory(PillBoxHistory);
+
+    } else {
+      if (medicationIstaken(maintenant.getDayOfWeek(), PillBoxHistory)) {
+        System.out.println("le medicament est deja pris pour aujourd' hui.à demain! ");
+      }
+    
     }
-    cleanPillBoxHistory(PillBoxHistory);
+
     String[] jours = new String[7];
     String[] medicaments = {};
     readPillboxHistory("PillBoxHistory.txt", dosingdayMap, PillBoxHistory);
     for (LocalDateTime elt : dosingdayMap.keySet()) {
       medicaments = Arrays.copyOf(medicaments, medicaments.length + 1);
-      medicaments[medicaments.length - 1] = dosingdayMap.get(elt);
+      medicaments[medicaments.length - 1] = dosingdayMap.get(elt).getName();
     }
+    System.out.println(PillBoxHistory.get(DayOfWeek.SUNDAY));
 
-    PrintPillBox printPillBox = new PrintPillBox(medicaments);
+    System.out.println(configure.getMedications());
+    PrintPillBox printPillBox = new PrintPillBox(medicaments, configure.getMedications());
+    cleanPillBoxHistory(PillBoxHistory);
+    System.out.println(PillBoxHistory.get(DayOfWeek.SUNDAY));
+    writePillBoxHistory(PillBoxHistory);
+    System.out.println(PillBoxHistory.get(DayOfWeek.SUNDAY));
 
   }
 

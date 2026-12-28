@@ -1,3 +1,1 @@
-FRIDAY: x
-SATURDAY: x
-FRIDAY:  x
+SUNDAY: x

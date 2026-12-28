@@ -17,9 +17,9 @@ public class PillBoxConfiguration {
 
     // permet dentrer les horaire de prises et le traitement a prendre les donnes
     // son stockes dans un fichier
-    private Map<LocalDateTime, String> dosTimeMap = new LinkedHashMap<>();
+    private Map<LocalDateTime, Medication> dosTimeMap = new LinkedHashMap<>();
     private Map<DayOfWeek, LocalDateTime> dosdayMap = new LinkedHashMap<>();
-    private List<String> medoc = new ArrayList<>();
+    private List<Medication> medications = new ArrayList<>();
     private File F = new File("configuration.txt");
 
     public PillBoxConfiguration() throws IOException {
@@ -48,17 +48,22 @@ public class PillBoxConfiguration {
             dosdayMap.put(dateHeure.getDayOfWeek(), dateHeure);
             System.out.println("veuillez entrer le nom du medicament du jour 1");
             String str = ScannValue();
-            medoc.add(str);
-            dosTimeMap.put(dateHeure, str);
+            System.out.println("veuillez entrer la posologie du medicament");
+            String str2 = ScannValue();
+            medications.add(new Medication(str, str2));
+            dosTimeMap.put(dateHeure, new Medication(str, str2));
             System.out.println(dateHeure.getDayOfWeek());
 
             for (int i = 2; i < 8; i++) {
                 System.out.println("veuillez entrer le nom du medicament du jour " + i + " :");
 
                 str = ScannValue();
+                System.out.println("veuillez entrer la posologie du medicament");
+             str2 = ScannValue();
+             
                 dateHeure = dateHeure.plusDays(1);
 
-                dosTimeMap.put(dateHeure, str);
+                dosTimeMap.put(dateHeure, new Medication(str, str2));
 
                 dosdayMap.put(dateHeure.getDayOfWeek(), dateHeure);
 
@@ -96,7 +101,7 @@ public class PillBoxConfiguration {
      * 
      * @return
      */
-    public Map<LocalDateTime, String> getdosMap() {
+    public Map<LocalDateTime, Medication> getdosMap() {
 
         return dosTimeMap
 
@@ -121,13 +126,13 @@ public class PillBoxConfiguration {
 
                 LocalDateTime date = LocalDateTime.parse(tab[0]);
                 String medicament = tab[1];
-
-                dosTimeMap.put(date, medicament);
+                String PrescribedDose = tab[2];
+                dosTimeMap.put(date, new Medication(medicament, PrescribedDose));
                 dosdayMap.put(date.getDayOfWeek(), date);
+                medications.add(new Medication(medicament, PrescribedDose));
             }
-        }
 
-        catch (IOException e) {
+        } catch (IOException e) {
 
             e.printStackTrace();
         }
@@ -159,9 +164,10 @@ public class PillBoxConfiguration {
             e.printStackTrace();
         }
         BufferedWriter bufWriter = new BufferedWriter(writer);
-        for (Map.Entry<LocalDateTime, String> entry : dosTimeMap.entrySet()) {
+        for (Map.Entry<LocalDateTime, Medication> entry : dosTimeMap.entrySet()) {
             try {
-                bufWriter.write(entry.getKey() + ";" + entry.getValue());
+                bufWriter.write(
+                        entry.getKey() + ";" + entry.getValue().getName() + ";" + entry.getValue().getPrescribedDose());
             } catch (IOException e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
@@ -169,6 +175,10 @@ public class PillBoxConfiguration {
             bufWriter.newLine();
         }
         bufWriter.close();
+    }
+
+    public List<Medication> getMedications() {
+        return this.medications;
     }
 
 }

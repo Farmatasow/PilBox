@@ -1,7 +1,12 @@
 package utils;
 
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.table.*;
+
+import pillBox.Medication;
+
 import java.awt.*;
 import java.time.DayOfWeek;
 
@@ -16,12 +21,13 @@ public class PrintPillBox {
             DayOfWeek.SUNDAY.toString()
     };
     private String[] medicaments;
+    private List<Medication> medications = new ArrayList<>();
 
-    public PrintPillBox(String[] medicaments) {
-        this.afficher(jours, medicaments);
+    public PrintPillBox(String[] medicaments, List<Medication> medications) {
+        this.afficher(jours, medicaments, medications);
     }
 
-    public void afficher(String[] jours, String[] medicaments) {
+    public void afficher(String[] jours, String[] medicaments, List<Medication> medications) {
 
         JFrame fenetre = new JFrame("PillBox+-");
         fenetre.setSize(1000, 350);
@@ -79,8 +85,32 @@ public class PrintPillBox {
         principal.add(titre, BorderLayout.NORTH);
         principal.add(scroll, BorderLayout.CENTER);
 
+        // Titre des notices
+        JLabel titreNotices = new JLabel("NOTICES DES MÉDICAMENTS:");
+        titreNotices.setFont(new Font("Arial", Font.BOLD, 22));
+
+        principal.add(titreNotices);
+
+        // Parcourir les médicaments
+        for (Medication med : medications) {
+
+            JPanel noticePanel = new JPanel();
+            noticePanel.setLayout(new BoxLayout(noticePanel, BoxLayout.Y_AXIS));
+
+            // Récupération des informations
+            JLabel nom = new JLabel("Médicament : " + med.getPrescribedDose());
+
+            // Ajouter ici les autres informations disponibles
+            noticePanel.add(nom);
+
+            principal.add(noticePanel);
+        }
         fenetre.add(principal);
 
         fenetre.setVisible(true);
+        //
+        // Titre des notices
+       
+        //
     }
 }
