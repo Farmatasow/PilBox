@@ -117,7 +117,7 @@ public class PilulierMain {
    */
   public static void cleanPillBoxHistory(Map<DayOfWeek, String> PillBoxHistory) {
     LocalDateTime date1=LocalDateTime.now();
-    LocalDateTime date2 = LocalDateTime.of(date1.getYear(),date1.getMonth() , date1.getMonthValue(), 23, 59, 59);
+    LocalDateTime date2 = LocalDateTime.of(date1.getYear(),date1.getMonth() , date1.getMonthValue(), 23, 49, 59);
     if (PillBoxHistory.containsKey(DayOfWeek.SUNDAY) && LocalDateTime.now().isEqual((LocalDateTime.now().with(DayOfWeek.SUNDAY)))) {
 
       PillBoxHistory.clear();
