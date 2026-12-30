@@ -1,2 +1,6 @@
 SUNDAY: x
 SUNDAY:  x
+TUESDAY: x
+SUNDAY:   x
+TUESDAY:  x
+SUNDAY:    x

@@ -168,8 +168,8 @@ public class PilulierMain {
       System.out.println(maintenant.getDayOfWeek());
 
       System.out.println("Hi! today it's " + maintenant.getDayOfWeek());
-      LocalDateTime dosTime = dosingTimeMap.get(maintenant.getDayOfWeek());
-
+      LocalDateTime dosTime = dosingTimeMap.get((maintenant.getDayOfWeek()));
+     System.out.println(dosingTimeMap.get(DayOfWeek.TUESDAY));
       // recuperer le champs heures
       System.out.println("your medication time is :" + dosTime.getHour() + ":" + dosTime.getMinute());
 
